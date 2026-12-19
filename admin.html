@@ -1,789 +1,149 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-
-/* ==========================================================================
-   PAINEL ADMINISTRATIVO — mesma paleta do site (creme, dourado e marrom)
-   Só visual: nenhum nome de classe ou ID foi alterado.
-   ========================================================================== */
-
-:root {
-  --cream: #faf7f2;
-  --white: #fffefa;
-  --beige: #eee3d6;
-  --gold: #b89562;
-  --gold-dark: #987344;
-  --gold-light: #d9c19a;
-  --brown: #392b25;
-  --text: #786b61;
-  --border: #e9dfd3;
-  --shadow: 0 20px 55px rgba(57,43,37,.08);
-  --shadow-strong: 0 30px 70px rgba(57,43,37,.16);
-  --ease: cubic-bezier(.22,.8,.3,1);
-}
-
-/* ==========================================================================
-   BASE
-   ========================================================================== */
-
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-html {
-  scroll-behavior: smooth;
-  scrollbar-color: var(--gold) var(--cream);
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 100% 0%, #f0e5d8, transparent 42%),
-    radial-gradient(circle at 0% 100%, rgba(184,149,98,.12), transparent 42%),
-    var(--cream);
-  color: var(--brown);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* círculos decorativos ao fundo */
-body::before {
-  content: "";
-  position: fixed;
-  top: -280px;
-  right: -160px;
-  width: 560px;
-  height: 560px;
-  border: 1px solid rgba(184,149,98,.28);
-  border-radius: 50%;
-  box-shadow: 0 0 0 26px rgba(184,149,98,.05), 0 0 0 27px rgba(184,149,98,.16);
-  pointer-events: none;
-  z-index: -1;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-}
-
-::selection {
-  background: var(--gold);
-  color: #fff;
-}
-
-:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-/* ==========================================================================
-   CABEÇALHO
-   ========================================================================== */
-
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 88px;
-  padding-inline: max(5%, calc((100% - 1180px) / 2));
-  background: rgba(255,254,250,.92);
-  backdrop-filter: blur(20px) saturate(1.2);
-  -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  border-bottom: 1px solid var(--border);
-}
-
-.top::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
-  opacity: .55;
-  pointer-events: none;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-/* monograma */
-.brand span {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #4a382f, var(--brown));
-  color: var(--gold-light);
-  font: 600 17px/1 'Playfair Display', serif;
-  letter-spacing: .5px;
-  box-shadow: 0 0 0 3px var(--white), 0 0 0 4px var(--gold), 0 10px 22px rgba(57,43,37,.18);
-  transition: transform .5s var(--ease);
-}
-
-.brand:hover span {
-  transform: rotate(-8deg) scale(1.05);
-}
-
-.brand b {
-  display: flex;
-  flex-direction: column;
-  font: 600 25px/1.15 'Playfair Display', serif;
-  letter-spacing: -.6px;
-}
-
-.brand small {
-  margin-top: 3px;
-  color: var(--gold-dark);
-  font: 500 9px/1 'DM Sans', sans-serif;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
-
-.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 28px;
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  color: var(--brown);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-  text-transform: uppercase;
-  transition: background .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease),
-              transform .4s var(--ease), box-shadow .4s var(--ease);
-}
-
-.nav-cta::after {
-  content: "→";
-  font-size: 14px;
-  letter-spacing: 0;
-  transition: transform .4s var(--ease);
-}
-
-.nav-cta:hover {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(57,43,37,.2);
-}
-
-.nav-cta:hover::after {
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   SEÇÃO E TÍTULO
-   ========================================================================== */
-
-.section {
-  width: min(1180px, 90%);
-  margin: 0 auto;
-  padding: 90px 0 110px;
-}
-
-.section-head {
-  margin-bottom: 48px;
-  text-align: center;
-  animation: subir .9s var(--ease) backwards;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  margin: 0 0 20px;
-  color: var(--gold-dark);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
-.eyebrow::before,
-.eyebrow::after {
-  content: "";
-  width: 44px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-
-.eyebrow::after {
-  transform: scaleX(-1);
-}
-
-.section-head h2 {
-  margin: 0 0 16px;
-  font: 500 clamp(40px, 6vw, 64px)/1.08 'Playfair Display', serif;
-  letter-spacing: -1.5px;
-}
-
-.section-head h2 em {
-  color: var(--gold-dark);
-  font-style: italic;
-  font-weight: 400;
-}
-
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .section-head h2 em {
-    padding-right: .08em;
-    background: linear-gradient(100deg, var(--gold-dark) 20%, var(--gold-light) 40%, var(--gold) 50%, var(--gold-dark) 80%);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: brilho 7s ease-in-out infinite;
-  }
-}
-
-.section-head p:not(.eyebrow) {
-  max-width: 480px;
-  margin: 0 auto;
-  color: var(--text);
-  font-size: 15px;
-}
-
-/* ==========================================================================
-   CARTÃO PRINCIPAL
-   ========================================================================== */
-
-.booking-card {
-  position: relative;
-  overflow: hidden;
-  padding: 56px 56px 52px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-  animation: subir 1s var(--ease) .15s backwards;
-  transition: max-width .5s var(--ease);
-}
-
-/* faixa dourada no topo */
-.booking-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
-}
-
-/* moldura interna fina */
-.booking-card::after {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border: 1px solid rgba(184,149,98,.16);
-  border-radius: 4px;
-  pointer-events: none;
-}
-
-/* o painel logado ganha mais espaço */
-.booking-card:has(#dashboard:not([hidden])) {
-  max-width: 920px !important;
-}
-
-.booking-card h3 {
-  margin: 0 0 26px;
-  text-align: center;
-  font: 500 32px/1.2 'Playfair Display', serif;
-  letter-spacing: -.6px;
-}
-
-.booking-card h3::before {
-  content: "◆";
-  display: block;
-  margin-bottom: 14px;
-  color: var(--gold);
-  font: 400 9px/1 'DM Sans', sans-serif;
-  letter-spacing: 0;
-}
-
-/* ==========================================================================
-   FORMULÁRIO
-   ========================================================================== */
-
-label {
-  display: block;
-  margin-bottom: 22px;
-  color: var(--brown);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-label input {
-  margin-top: 10px;
-}
-
-input {
-  display: block;
-  width: 100%;
-  min-height: 58px;
-  padding: 14px 18px;
-  background: #fcfaf7;
-  color: var(--brown);
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  outline: none;
-  font: 400 15px 'DM Sans', sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-  transition: border-color .3s, box-shadow .3s, background-color .3s;
-}
-
-input::placeholder {
-  color: #b5a99d;
-}
-
-input:hover {
-  border-color: var(--gold-light);
-}
-
-input:focus {
-  background: #fff;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px rgba(184,149,98,.14);
-}
-
-input:-webkit-autofill {
-  -webkit-box-shadow: 0 0 0 1000px #fcfaf7 inset;
-  -webkit-text-fill-color: var(--brown);
-}
-
-/* envio de arquivo */
-input[type="file"] {
-  min-height: 0;
-  padding: 16px;
-  background: #fcfaf7;
-  color: var(--text);
-  border: 1.5px dashed var(--gold-light);
-  font-size: 13px;
-  cursor: pointer;
-}
-
-input[type="file"]:hover {
-  background: #faf5ed;
-  border-color: var(--gold);
-}
-
-input[type="file"]::file-selector-button {
-  margin-right: 16px;
-  padding: 11px 20px;
-  background: transparent;
-  color: var(--gold-dark);
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  font: 700 10px 'DM Sans', sans-serif;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background .3s, border-color .3s, color .3s;
-}
-
-input[type="file"]::file-selector-button:hover {
-  background: var(--gold-dark);
-  border-color: var(--gold-dark);
-  color: #fff;
-}
-
-/* ==========================================================================
-   BOTÕES
-   ========================================================================== */
-
-.gold-button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding: 19px 38px;
-  border: 0;
-  border-radius: 2px;
-  background: linear-gradient(120deg, var(--gold-dark), var(--gold) 50%, var(--gold-dark));
-  background-size: 200% 100%;
-  color: #fff;
-  font: 700 11px 'DM Sans', sans-serif;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(152,115,68,.28);
-  transition: background-position .6s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease);
-}
-
-/* brilho que atravessa o botão */
-.gold-button::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%);
-  transform: translateX(-130%);
-  transition: transform .9s var(--ease);
-}
-
-.gold-button:hover {
-  background-position: 100% 0;
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px rgba(152,115,68,.38);
-}
-
-.gold-button:hover::before {
-  transform: translateX(130%);
-}
-
-.gold-button:active {
-  transform: translateY(-1px);
-}
-
-.gold-button:disabled {
-  opacity: .6;
-  cursor: wait;
-  transform: none;
-  box-shadow: none;
-}
-
-.gold-button.full {
-  width: 100%;
-}
-
-#login {
-  margin-top: 10px;
-}
-
-#upload {
-  margin-top: 14px;
-}
-
-/* botão "Sair" (tem cor própria no HTML) */
-#logout {
-  box-shadow: 0 10px 24px rgba(57,43,37,.22);
-}
-
-#logout:hover {
-  background: #2a1f1a !important;
-  box-shadow: 0 18px 36px rgba(57,43,37,.32);
-}
-
-/* ==========================================================================
-   PAINEL (DASHBOARD)
-   ========================================================================== */
-
-#adminMessage {
-  margin: 0 0 22px;
-  padding: 13px 18px;
-  text-align: center;
-  color: var(--gold-dark);
-  font-size: 13px;
-  font-weight: 500;
-  background: rgba(184,149,98,.1);
-  border: 1px solid rgba(184,149,98,.25);
-  border-radius: 3px;
-}
-
-#adminMessage:empty {
-  display: none;
-}
-
-/* lista de agendamentos (conteúdo gerado pelo admin.js) */
-#appointments {
-  display: grid;
-  gap: 14px;
-  margin: 0 0 4px;
-}
-
-#appointments:empty {
-  display: none;
-}
-
-#appointments > *:not(table) {
-  position: relative;
-  padding: 20px 24px 20px 26px;
-  background: #fcfaf7;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
-  border-radius: 4px;
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.7;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), background-color .3s;
-}
-
-#appointments > *:not(table):hover {
-  transform: translateY(-3px);
-  background: #fff;
-  box-shadow: 0 16px 32px rgba(57,43,37,.09);
-}
-
-#appointments p {
-  margin: 2px 0;
-}
-
-#appointments strong,
-#appointments b {
-  color: var(--brown);
-  font-weight: 600;
-}
-
-#appointments h4,
-#appointments h5 {
-  margin: 0 0 4px;
-  color: var(--brown);
-  font: 500 20px/1.3 'Playfair Display', serif;
-}
-
-#appointments small {
-  color: var(--text);
-  font-size: 12px;
-}
-
-#appointments a {
-  color: var(--gold-dark);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s, color .3s;
-}
-
-#appointments a:hover {
-  color: var(--brown);
-  border-bottom-color: var(--gold);
-}
-
-#appointments [class*="status"],
-#appointments [class*="badge"] {
-  display: inline-block;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: rgba(184,149,98,.14);
-  color: var(--gold-dark);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-/* botões dentro da lista (confirmar, cancelar, excluir...) */
-#appointments button {
-  margin: 12px 8px 0 0;
-  padding: 10px 18px;
-  background: transparent;
-  color: var(--gold-dark);
-  border: 1px solid var(--gold);
-  border-radius: 2px;
-  font: 700 10px 'DM Sans', sans-serif;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background .3s, border-color .3s, color .3s, transform .3s var(--ease);
-}
-
-#appointments button:hover {
-  background: var(--gold-dark);
-  border-color: var(--gold-dark);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
-#appointments button[class*="del"]:hover,
-#appointments button[class*="cancel"]:hover,
-#appointments button[class*="remov"]:hover {
-  background: #8a3b2e;
-  border-color: #8a3b2e;
-}
-
-/* se o relatório for uma tabela */
-#appointments table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background: #fcfaf7;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  overflow: hidden;
-  font-size: 14px;
-}
-
-#appointments th {
-  padding: 14px 16px;
-  background: var(--beige);
-  color: var(--brown);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-align: left;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-#appointments td {
-  padding: 15px 16px;
-  border-top: 1px solid var(--border);
-  color: var(--text);
-  transition: background-color .3s, color .3s;
-}
-
-#appointments tr:hover td {
-  background: #fff;
-  color: var(--brown);
-}
-
-/* divisor com losango */
-hr {
-  position: relative;
-  height: 1px;
-  margin: 44px 0;
-  border: 0;
-  overflow: visible;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
-hr::after {
-  content: "◆";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  padding: 0 14px;
-  background: var(--white);
-  color: var(--gold);
-  font-size: 9px;
-  line-height: 1;
-}
-
-.muted {
-  margin: 0 0 18px;
-  color: var(--text);
-  font-size: 13px;
-  text-align: center;
-}
-
-/* ==========================================================================
-   ANIMAÇÕES
-   ========================================================================== */
-
-@keyframes subir {
-  from { opacity: 0; transform: translateY(28px); }
-  to   { opacity: 1; transform: none; }
-}
-
-@keyframes brilho {
-  0%, 100% { background-position: 100% 0; }
-  50%      { background-position: 0 0; }
-}
-
-/* ==========================================================================
-   RESPONSIVIDADE
-   ========================================================================== */
-
-@media (max-width: 700px) {
-  .top {
-    min-height: 74px;
-    padding-inline: 5%;
-  }
-
-  .brand span {
-    width: 42px;
-    height: 42px;
-    font-size: 15px;
-  }
-
-  .brand b {
-    font-size: 21px;
-  }
-
-  .brand small {
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
-
-  .nav-cta {
-    padding: 11px 18px;
-    font-size: 10px;
-    letter-spacing: 1.6px;
-  }
-
-  .section {
-    padding: 56px 0 80px;
-  }
-
-  .section-head {
-    margin-bottom: 34px;
-  }
-
-  .eyebrow {
-    gap: 10px;
-    font-size: 10px;
-    letter-spacing: 3.5px;
-  }
-
-  .eyebrow::before,
-  .eyebrow::after {
-    width: 24px;
-  }
-
-  .booking-card {
-    padding: 42px 24px 34px;
-  }
-
-  .booking-card::after {
-    inset: 7px;
-  }
-
-  .booking-card h3 {
-    font-size: 27px;
-  }
-
-  #appointments {
-    overflow-x: auto;
-  }
-}
-
-@media (max-width: 420px) {
-  .brand small {
-    display: none;
-  }
-
-  .nav-cta::after {
-    display: none;
-  }
-}
-
-/* respeita quem prefere menos movimento */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Administração | Raissa Janielly</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <header class="admin-header">
+    <a class="brand" href="index.html">
+      <span class="brand-icon">RJ</span>
+
+      <span class="brand-text">
+        <strong>Raissa Janielly</strong>
+        <small>PAINEL ADMINISTRATIVO</small>
+      </span>
+    </a>
+
+    <a class="site-link" href="index.html">
+      Ver site <span>↗</span>
+    </a>
+  </header>
+
+  <main class="admin-main">
+
+    <section class="welcome">
+      <span class="eyebrow">ÁREA RESTRITA</span>
+
+      <h1>Painel da <em>Raissa</em></h1>
+
+      <p>Gerencie seus agendamentos e sua galeria em um só lugar.</p>
+    </section>
+
+    <section class="admin-card">
+
+      <div id="loginBox">
+
+        <div class="card-heading">
+          <span class="heading-icon">✦</span>
+          <h2>Bem-vinda de volta</h2>
+          <p>Entre com seus dados de acesso.</p>
+        </div>
+
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="E-mail cadastrado"
+          autocomplete="username"
+          required
+        >
+
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Sua senha"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="primary-button full" id="login" type="button">
+          Entrar no painel
+        </button>
+
+        <p class="security-note">
+          <span>🔒</span> Acesso exclusivo da proprietária.
+        </p>
+
+      </div>
+
+      <div id="dashboard" hidden>
+
+        <div class="dashboard-heading">
+          <span class="eyebrow">GERENCIAMENTO</span>
+          <h2>Seu espaço de trabalho</h2>
+          <p>Acompanhe e organize as atividades do estúdio.</p>
+        </div>
+
+        <section class="dashboard-section">
+          <div class="section-title">
+            <span class="section-icon">▤</span>
+            <div>
+              <h3>Relatório de agendamentos</h3>
+              <p>Visualize os atendimentos registrados.</p>
+            </div>
+          </div>
+
+          <p id="adminMessage" class="admin-message">
+            Carregando...
+          </p>
+
+          <div id="appointments" class="appointments-list"></div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <section class="dashboard-section">
+          <div class="section-title">
+            <span class="section-icon">✧</span>
+            <div>
+              <h3>Adicionar foto à galeria</h3>
+              <p>Compartilhe novos trabalhos no seu site.</p>
+            </div>
+          </div>
+
+          <label class="upload-area" for="photo">
+            <span class="upload-icon">↑</span>
+            <strong>Escolher uma foto</strong>
+            <small>Selecione uma imagem do seu dispositivo.</small>
+            <input id="photo" type="file" accept="image/*">
+          </label>
+
+          <button class="primary-button full" id="upload" type="button">
+            Enviar foto
+          </button>
+        </section>
+
+        <button class="logout-button full" id="logout" type="button">
+          Sair do painel
+        </button>
+
+      </div>
+
+    </section>
+
+    <footer class="admin-footer">
+      <span>RAISSA JANIELLY</span>
+      <p>Beleza em cada detalhe.</p>
+    </footer>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+
+</body>
+</html>
