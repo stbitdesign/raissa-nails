@@ -1,0 +1,35 @@
+RAISSA JANIELLY NAIL DESIGNER — SITE INICIAL
+
+O QUE JÁ ESTÁ INCLUÍDO
+- Site responsivo em português com identidade creme, dourado e marrom.
+- Tabela com os 11 serviços e preços enviados.
+- Duas fotos enviadas pela cliente na galeria.
+- Formulário de agendamento com funcionamento de segunda a sábado, 08h–22h.
+- Duração de cada atendimento: 40 minutos. Domingo fechado.
+- Tela de login administrativo e relatório básico.
+- Arquivo SQL com tabela de agendamentos, bloqueio de horário duplicado e autorização administrativa.
+
+IMPORTANTE — PARA FUNCIONAR ONLINE DE VERDADE
+O site foi entregue como projeto pronto para configuração. Reservas simultâneas e login não funcionam em produção até conectar um projeto Supabase. Não publique com credenciais de exemplo.
+
+PASSO A PASSO
+1. Crie um projeto em https://supabase.com
+2. Abra Project Settings > API e copie Project URL e anon/public key.
+3. Edite config.js e substitua os dois valores de exemplo.
+4. No Supabase, abra SQL Editor, cole e execute supabase.sql.
+5. Em Authentication > Users, crie a conta da Raissa com e-mail e senha.
+6. Copie o UUID dessa conta e execute no SQL Editor:
+   insert into public.admin_users(user_id) values ('COLE-O-UUID-AQUI');
+7. Crie um bucket de Storage chamado "gallery". Antes de uso público, configure políticas para que somente admin_users possa enviar/remover fotos. O upload já está conectado, mas a listagem pública dinâmica da galeria precisa ser ligada ao bucket.
+8. Publique a pasta inteira em um host estático (Netlify, Vercel ou GitHub Pages).
+
+SEGURANÇA
+- Nunca coloque a chave service_role no config.js.
+- O painel verifica a lista admin_users; apenas o UUID autorizado entra.
+- A restrição unique(appointment_date,start_time) no banco impede duas reservas no mesmo início de horário, mesmo com acessos simultâneos.
+- Para uso comercial, configure também validação de duração/colisão no banco e proteção anti-spam (captcha/rate limit). A regra atual bloqueia horários de início duplicados; para durações variáveis, precisará validar sobreposição.
+
+CONTATOS E DADOS
+WhatsApp: 79 99672-0257
+Instagram: @raissajaniellynaildeaingner
+Endereço: Rua Jerusalém, nº 40
