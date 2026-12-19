@@ -1,21 +1,143 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6efe5"><title>Raissa Janielly | Nail Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f1e9">
+  <meta name="description" content="Raissa Janielly - Nail Designer. Agende seu horário e conheça nossos serviços.">
+
+  <title>Raissa Janielly | Nail Designer</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<header class="top"><a class="brand" href="#inicio"><span>RJ</span><b>Raissa Janielly<small>NAIL DESIGNER</small></b></a><nav><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#agendar">Agendamento</a><a href="#contato">Contato</a></nav><a class="nav-cta" href="#agendar">Agendar horário</a></header>
-<main>
-<section class="hero" id="inicio"><div class="hero-copy"><p class="eyebrow">BELEZA EM CADA DETALHE</p><h1>Suas unhas,<br><em>sua melhor versão.</em></h1><p class="intro">Elegância, delicadeza e cuidado em cada atendimento. Escolha seu procedimento e reserve seu momento.</p><a class="gold-button" href="#agendar">Agendar meu horário <span>↗</span></a><p class="address">Rua Jerusalém, nº 40</p></div><div class="hero-photo"><img src="assets/unhas-decoradas.jpg" alt="Trabalho de nail design com decoração delicada"><div class="photo-note">Detalhes que encantam <span>✦</span></div></div></section>
-<section class="strip"><span>✦ Atendimento com hora marcada</span><span>✦ Segunda a sábado</span><span>✦ Cuidado em cada detalhe</span></section>
-<section class="section services" id="servicos"><div class="section-head"><p class="eyebrow">CUIDADO & BELEZA</p><h2>Serviços e <em>valores</em></h2><p>Encontre o cuidado ideal para você.</p></div><div class="price-list" id="priceList"></div></section>
-<section class="gallery section" id="galeria"><div class="section-head"><p class="eyebrow">PORTFÓLIO</p><h2>Um toque de <em>inspiração</em></h2><p>Alguns detalhes dos trabalhos realizados.</p></div><div class="gallery-grid" id="galleryGrid"><img src="assets/unhas-decoradas.jpg" alt="Unhas decoradas com detalhes dourados"><img src="assets/unhas-french.webp" alt="Unhas em degradê rosado com francesinha"></div></section>
-<section class="booking section" id="agendar"><div class="booking-intro"><p class="eyebrow">RESERVE SEU MOMENTO</p><h2>Seu próximo cuidado<br><em>começa aqui.</em></h2><p>Escolha o serviço, a data e um horário disponível. Os horários ocupados ficam bloqueados automaticamente.</p><div class="hours"><b>Funcionamento</b><span>Segunda a sábado · 08h às 22h</span><span>Domingo · Fechado</span><span>Duração padrão · 40 minutos</span></div></div>
-<form id="bookingForm" class="booking-card"><h3>Agendar atendimento</h3><label>Seu nome<input name="name" required placeholder="Como podemos te chamar?"></label><label>WhatsApp<input name="phone" required placeholder="(79) 99999-9999"></label><label>Serviço<select name="service" id="serviceSelect" required></select></label><label>Data<input type="date" name="date" id="dateInput" required></label><div class="label-row"><label>Horários disponíveis</label><small id="slotHint">Selecione uma data</small></div><div class="slots" id="slots"><span class="muted">Escolha uma data para ver os horários.</span></div><input type="hidden" name="time" id="timeInput" required><button class="gold-button full" type="submit">Confirmar agendamento <span>↗</span></button><p class="form-note" id="formMessage">A reserva só será confirmada após o envio bem-sucedido.</p></form></section>
-<section class="contact section" id="contato"><div><p class="eyebrow">VAMOS CONVERSAR?</p><h2>Seu horário especial<br><em>te espera.</em></h2></div><div class="contact-links"><a href="https://wa.me/5579996720257" target="_blank" rel="noreferrer">WhatsApp · (79) 99672-0257 ↗</a><a href="https://www.instagram.com/raissajaniellynaildeaingner/" target="_blank" rel="noreferrer">Instagram · @raissajaniellynaildeaingner ↗</a><span>Rua Jerusalém, nº 40</span></div></section>
-</main><footer>© <span id="year"></span> Raissa Janielly Nail Designer · Feito com carinho.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
-</body></html>
+
+  <header class="header">
+    <div class="container">
+      <h1>Raissa Janielly</h1>
+      <p>Nail Designer</p>
+
+      <nav>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#agendamento">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h2>Realce sua beleza em cada detalhe</h2>
+        <p>
+          Unhas bem cuidadas, beleza e sofisticação em cada atendimento.
+        </p>
+        <a href="#agendamento" class="btn">Agendar horário</a>
+      </div>
+    </section>
+
+    <section id="servicos" class="section">
+      <div class="container">
+        <h2>Nossos serviços</h2>
+        <p>Confira nossos serviços e valores.</p>
+
+        <div id="servicesList" class="services-grid">
+          <p>Carregando serviços...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="container">
+        <h2>Galeria de trabalhos</h2>
+        <p>Confira alguns dos nossos trabalhos.</p>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <p class="muted">Carregando fotos...</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agendamento" class="section">
+      <div class="container">
+        <h2>Agende seu horário</h2>
+        <p>Escolha o serviço, a data e o horário desejado.</p>
+
+        <form id="bookingForm">
+
+          <div class="form-group">
+            <label for="clientName">Seu nome</label>
+            <input
+              type="text"
+              id="clientName"
+              name="clientName"
+              placeholder="Digite seu nome"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="clientPhone">WhatsApp</label>
+            <input
+              type="tel"
+              id="clientPhone"
+              name="clientPhone"
+              placeholder="(00) 00000-0000"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="serviceSelect">Serviço</label>
+            <select id="serviceSelect" name="service" required>
+              <option value="">Carregando serviços...</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingDate">Data</label>
+            <input
+              type="date"
+              id="bookingDate"
+              name="date"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="bookingTime">Horário</label>
+            <select id="bookingTime" name="time" required>
+              <option value="">Selecione primeiro a data</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn">
+            Confirmar agendamento
+          </button>
+
+          <p id="bookingMessage"></p>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <h3>Raissa Janielly</h3>
+      <p>Nail Designer</p>
+      <p>Beleza e cuidado em cada detalhe.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
