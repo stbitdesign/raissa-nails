@@ -66,7 +66,7 @@ function showDashboard() {
 // ==========================================
 
 if ($("#login")) {
-  $("#login").addEventListener("submit", async event => {
+   $("#login").addEventListener("click", async event => {
     event.preventDefault();
 
     if (!db) {
